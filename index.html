@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>მოტო დრაივი | Moto Drive - ონლაინ მაღაზია</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Georgian', sans-serif; background-color: #f8fafc; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-md shadow-orange-500/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-tight text-white">მოტო დრაივი</h1>
+                        <p class="text-[11px] text-orange-400 font-semibold tracking-wider uppercase">MOTO DRIVE MARKET</p>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="flex-1 max-w-xl hidden md:block">
+                    <div class="relative">
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="მოძებნეთ მანქანა, ტელეფონი, კვადრო, მოტო ან ტანსაცმელი..."
+                            class="w-full bg-slate-800/90 text-white placeholder-slate-400 border border-slate-700 rounded-xl py-2.5 pl-11 pr-4 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition text-sm">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleDiscountFilter()" id="discountToggleBtn"
+                        class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                        <span class="text-orange-400">%</span>
+                        <span>ფასდაკლებები</span>
+                    </button>
+
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-orange-600 hover:bg-orange-500 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-md shadow-orange-600/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">კალათა</span>
+                        <span id="cartCount" class="bg-white text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="pb-3 md:hidden">
+                <input type="text" id="mobileSearchInput" oninput="syncSearch(this.value)" placeholder="ძიება მოტო დრაივზე..."
+                    class="w-full bg-slate-800 text-white placeholder-slate-400 border border-slate-700 rounded-xl py-2 px-4 text-sm focus:outline-none focus:border-orange-500">
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-10 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <span class="inline-block bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                    100 ორიგინალი მოდელი • სპეციალური ფასდაკლებები
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">
+                    მოტო დრაივი — ტექნიკის, ტრანსპორტისა და სტილის მთავარი ჰაბი
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    აღმოაჩინეთ 20-20 რჩეული მოდელი თითოეულ კატეგორიაში: ავტომობილები, ფლაგმანი სმარტფონები, კვადროციკლები, მოტოციკლეტები და პრემიუმ ტანსაცმელი.
+                </p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center shrink-0">
+                <div class="bg-slate-800/80 border border-slate-700 px-4 py-3 rounded-2xl">
+                    <div class="text-2xl font-extrabold text-orange-400">100</div>
+                    <div class="text-xs text-slate-400 mt-0.5">პროდუქტი</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 px-4 py-3 rounded-2xl">
+                    <div class="text-2xl font-extrabold text-emerald-400" id="discountedTotalBadge">40+</div>
+                    <div class="text-xs text-slate-400 mt-0.5">ფასდაკლებით</div>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 px-4 py-3 rounded-2xl">
+                    <div class="text-2xl font-extrabold text-sky-400">5</div>
+                    <div class="text-xs text-slate-400 mt-0.5">კატეგორია</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Bar & Sorting -->
+    <div class="bg-white border-b border-slate-200 sticky top-20 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" id="categoryButtons">
+                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-slate-900 text-white">
+                    ყველა (100)
+                </button>
+                <button onclick="setCategory('cars')" data-cat="cars" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    🚗 მანქანები (20)
+                </button>
+                <button onclick="setCategory('phones')" data-cat="phones" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    📱 ტელეფონები (20)
+                </button>
+                <button onclick="setCategory('quads')" data-cat="quads" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    🚜 კვადროციკლები (20)
+                </button>
+                <button onclick="setCategory('motos')" data-cat="motos" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    🏍️ მოტოციკლეტები (20)
+                </button>
+                <button onclick="setCategory('clothes')" data-cat="clothes" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    🧥 ტანსაცმელი (20)
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3">
+                <span class="text-xs font-semibold text-slate-500" id="resultsCount">ნაჩვენებია 100 ნივთი</span>
+                <select id="sortSelect" onchange="applyFilters()" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-orange-500">
+                    <option value="default">სტანდარტული</option>
+                    <option value="price-asc">ფასი: ზრდადობით</option>
+                    <option value="price-desc">ფასი: კლებადობით</option>
+                    <option value="discount">მეტი ფასდაკლება</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Product Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Products injected by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center text-white font-bold">M</div>
+                <span class="text-white font-bold text-lg">მოტო დრაივი</span>
+            </div>
+            <p class="text-xs text-center sm:text-right">
+                © 2026 მოტო დრაივი (Moto Drive). ყველა უფლება დაცულია. 100 რეალური მოდელი • სწრაფი მიწოდება მთელ საქართველოში.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Product Quick View Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <h3 class="text-lg font-bold">თქვენი კალათა</h3>
+                <button onclick="toggleCart()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">✕</button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+            <div class="p-5 border-t border-slate-200 bg-slate-50">
+                <div class="flex justify-between text-sm text-emerald-600 font-semibold mb-1">
+                    <span>დაზოგილი თანხა:</span>
+                    <span id="cartSavings">0 ₾</span>
+                </div>
+                <div class="flex justify-between text-lg font-extrabold text-slate-900 mb-4">
+                    <span>ჯამური ღირებულება:</span>
+                    <span id="cartTotal">0 ₾</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-orange-600/20">
+                    შეკვეთის გაფორმება
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const catalogData = {
+            cars: [
+                { name: "BMW M5 Competition (F90)", price: 245000, discount: 12, specs: "4.4L V8 Twin-Turbo • 625 ცხ.ძ. • xDrive", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" },
+                { name: "Mercedes-AMG G 63", price: 480000, discount: 0, specs: "4.0L V8 Biturbo • 585 ცხ.ძ. • 4MATIC", img: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=800&q=80" },
+                { name: "Porsche 911 Carrera GTS", price: 395000, discount: 10, specs: "3.0L Boxer-6 • 480 ცხ.ძ. • PDK", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" },
+                { name: "Audi RS6 Avant Performance", price: 320000, discount: 15, specs: "4.0L TFSI V8 • 630 ცხ.ძ. • Quattro", img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80" },
+                { name: "Toyota Land Cruiser 300 GR Sport", price: 265000, discount: 0, specs: "3.5L V6 Twin-Turbo • 415 ცხ.ძ. • 4WD", img: "https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=800&q=80" },
+                { name: "Lexus LX 600 F Sport", price: 310000, discount: 8, specs: "3.5L V6 • 409 ცხ.ძ. • 10-სიჩქარიანი ავტომატიკა", img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" },
+                { name: "Ford Mustang Dark Horse", price: 175000, discount: 14, specs: "5.0L Coyote V8 • 500 ცხ.ძ. • Tremec 6-MT", img: "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=800&q=80" },
+                { name: "Chevrolet Corvette Stingray C8", price: 230000, discount: 0, specs: "6.2L LT2 V8 • 495 ცხ.ძ. • 0-100 კმ/სთ 2.9 წმ", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" },
+                { name: "Tesla Model S Plaid", price: 255000, discount: 18, specs: "Tri-Motor AWD • 1,020 ცხ.ძ. • 637 კმ სვლის მარაგი", img: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" },
+                { name: "Range Rover Autobiography P530", price: 420000, discount: 0, specs: "4.4L V8 • 530 ცხ.ძ. • პნევმო დაკიდება", img: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=800&q=80" },
+                { name: "Nissan GT-R T-Spec", price: 340000, discount: 10, specs: "3.8L VR38DETT V6 • 573 ცხ.ძ. • ATTESA E-TS", img: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80" },
+                { name: "Toyota GR Supra 3.0", price: 158000, discount: 12, specs: "3.0L Inline-6 Turbo • 387 ცხ.ძ. • RWD", img: "https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=800&q=80" },
+                { name: "Dodge Challenger SRT Hellcat", price: 215000, discount: 0, specs: "6.2L Supercharged HEMI V8 • 717 ცხ.ძ.", img: "https://images.unsplash.com/photo-1612544448445-b8232cff3b6c?auto=format&fit=crop&w=800&q=80" },
+                { name: "Volkswagen Golf R 20 Years", price: 118000, discount: 15, specs: "2.0L TSI • 333 ცხ.ძ. • 4MOTION Drift Mode", img: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" },
+                { name: "Subaru WRX STI S209", price: 132000, discount: 0, specs: "2.5L Boxer Turbo • 341 ცხ.ძ. • Symmetrical AWD", img: "https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=800&q=80" },
+                { name: "Alfa Romeo Giulia Quadrifoglio", price: 195000, discount: 16, specs: "2.9L V6 Bi-Turbo • 510 ცხ.ძ. • Ferrari-ს ძრავი", img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" },
+                { name: "Jeep Wrangler Rubicon 392", price: 240000, discount: 0, specs: "6.4L HEMI V8 • 470 ცხ.ძ. • Fox ამორტიზატორები", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" },
+                { name: "Mazda MX-5 Miata RF", price: 94000, discount: 10, specs: "2.0L Skyactiv-G • 184 ცხ.ძ. • მექანიკა", img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80" },
+                { name: "Honda Civic Type R (FL5)", price: 138000, discount: 0, specs: "2.0L VTEC Turbo • 329 ცხ.ძ. • 6-სიჩქარიანი", img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80" },
+                { name: "Volvo XC90 Recharge T8", price: 205000, discount: 14, specs: "Plug-in Hybrid • 455 ცხ.ძ. • Bowers & Wilkins", img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80" }
+            ],
+            phones: [
+                { name: "Apple iPhone 16 Pro Max 512GB", price: 4650, discount: 10, specs: "6.9" LTPO OLED • A18 Pro • Desert Titanium", img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80" },
+                { name: "Samsung Galaxy S24 Ultra 512GB", price: 3990, discount: 15, specs: "6.8" QHD+ 120Hz • Snapdragon 8 Gen 3 • S-Pen", img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80" },
+                { name: "Google Pixel 9 Pro XL 256GB", price: 3450, discount: 0, specs: "6.8" Super Actua • Tensor G4 • 50MP Triple Cam", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80" },
+                { name: "Apple iPhone 15 Pro 256GB", price: 3590, discount: 12, specs: "6.1" Super Retina XDR • A17 Pro • Natural Titanium", img: "https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=800&q=80" },
+                { name: "Samsung Galaxy Z Fold 6 512GB", price: 5490, discount: 18, specs: "7.6" Foldable AMOLED • 12GB RAM • IP48", img: "https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=800&q=80" },
+                { name: "Xiaomi 14 Ultra 512GB", price: 3690, discount: 0, specs: "Leica Summilux 1-inch სენსორი • 90W HyperCharge", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" },
+                { name: "OnePlus 12 16GB/512GB", price: 2790, discount: 14, specs: "2K 120Hz ProXDR • Hasselblad კამერა • 5400mAh", img: "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80" },
+                { name: "ASUS ROG Phone 8 Pro", price: 3850, discount: 0, specs: "165Hz AMOLED • AirTrigger • AniMe Vision LED", img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80" },
+                { name: "Sony Xperia 1 VI 256GB", price: 3750, discount: 10, specs: "85-170mm ოპტიკური ზუმი • 4K HDR • 3.5mm Jack", img: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=800&q=80" },
+                { name: "Nothing Phone (2a) Plus", price: 1390, discount: 20, specs: "Glyph Interface • Dimensity 7350 Pro • 50MP Dual", img: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=80" },
+                { name: "Samsung Galaxy Z Flip 6 256GB", price: 3290, discount: 15, specs: "3.4" FlexWindow • 50MP კამერა • Galaxy AI", img: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=800&q=80" },
+                { name: "Apple iPhone 16 128GB", price: 2990, discount: 0, specs: "6.1" OLED • Camera Control ღილაკი • A18 ჩიპი", img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80" },
+                { name: "Honor Magic 6 Pro 512GB", price: 3190, discount: 12, specs: "180MP პერისკოპული ტელეფოტო • 5600mAh სილიციუმის ბატარეა", img: "https://images.unsplash.com/photo-1533228100845-08145b01de14?auto=format&fit=crop&w=800&q=80" },
+                { name: "Huawei Pura 70 Ultra", price: 3890, discount: 0, specs: "ამოსაწევი 1-ინჩიანი კამერა • Kunlun Glass", img: "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80" },
+                { name: "Motorola Razr 50 Ultra", price: 3150, discount: 16, specs: "4.0" pOLED გარე ეკრანი • 165Hz • Snapdragon 8s Gen 3", img: "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=800&q=80" },
+                { name: "Google Pixel 8a 128GB", price: 1590, discount: 18, specs: "6.1" 120Hz OLED • Tensor G3 • 7 წლიანი განახლება", img: "https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=800&q=80" },
+                { name: "Samsung Galaxy A55 5G 256GB", price: 1250, discount: 0, specs: "6.6" Super AMOLED • მეტალის ჩარჩო • IP67", img: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=800&q=80" },
+                { name: "Xiaomi Redmi Note 13 Pro+ 5G", price: 1190, discount: 15, specs: "200MP OIS კამერა • 120W დამტენი • IP68", img: "https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=800&q=80" },
+                { name: "Realme GT 6 512GB", price: 1950, discount: 0, specs: "6000 nits ეკრანი • Snapdragon 8s Gen 3 • 5500mAh", img: "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80" },
+                { name: "Apple iPhone 14 128GB", price: 2150, discount: 14, specs: "6.1" Super Retina XDR • A15 Bionic • Midnight", img: "https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=800&q=80" }
+            ],
+            quads: [
+                { name: "Can-Am Outlander 1000R X mr", price: 48500, discount: 10, specs: "976cc Rotax V-Twin • 91 ცხ.ძ. • Snorkel სისტემა", img: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80" },
+                { name: "Polaris Sportsman XP 1000 S", price: 46000, discount: 0, specs: "952cc ProStar • 90 ცხ.ძ. • 55" სიგანის ბაზა", img: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80" },
+                { name: "Yamaha Grizzly 700 EPS SE", price: 37500, discount: 12, specs: "686cc SOHC • Ultramatic CVT • Warn ჯალამბარი", img: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80" },
+                { name: "CFMOTO CFORCE 1000 Overland", price: 34900, discount: 15, specs: "963cc V-Twin • 79 ცხ.ძ. • Beadlock დისკები", img: "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=800&q=80" },
+                { name: "Honda FourTrax Foreman Rubicon 520", price: 31000, discount: 0, specs: "518cc • DCT ავტომატური ტრანსმისია • IRS", img: "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80" },
+                { name: "Suzuki KingQuad 750AXi Power Steering", price: 33500, discount: 8, specs: "722cc DOHC • დამოუკიდებელი დაკიდება • 4x4", img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" },
+                { name: "Kawasaki Brute Force 750 4x4i EPS", price: 34200, discount: 0, specs: "749cc 90-გრადუსიანი V-Twin • ელექტრო საჭე", img: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=800&q=80" },
+                { name: "Can-Am Renegade X xc 1000R", price: 47000, discount: 11, specs: "91 ცხ.ძ. • FOX 1.5 Podium RC2 ამორტიზატორები", img: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=800&q=80" },
+                { name: "Polaris Scrambler XP 1000 S", price: 47500, discount: 0, specs: "89 ცხ.ძ. • Walker Evans 3-Way რეგულირებადი", img: "https://images.unsplash.com/photo-1558981033-0f0309284409?auto=format&fit=crop&w=800&q=80" },
+                { name: "Yamaha Raptor 700R SE", price: 33800, discount: 9, specs: "686cc სპორტული • 5-სიჩქარიანი მექანიკა • RWD", img: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=800&q=80" },
+                { name: "Segway Snarler AT6 L EPS", price: 24500, discount: 16, specs: "570cc • 44 ცხ.ძ. • სმარტ აპლიკაციით მართვა", img: "https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?auto=format&fit=crop&w=800&q=80" },
+                { name: "CFMOTO CFORCE 625 Touring", price: 23900, discount: 0, specs: "580cc • 2-ადგილიანი • LED ოპტიკა • EPS", img: "https://images.unsplash.com/photo-1558981852-426c6c22a060?auto=format&fit=crop&w=800&q=80" },
+                { name: "Arctic Cat Alterra 600 Mud Pro", price: 32500, discount: 14, specs: "600cc • 28" Zilla საბურავები • მაღალი კლირენსი", img: "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=800&q=80" },
+                { name: "Yamaha Kodiak 700 EPS", price: 31200, discount: 0, specs: "686cc • კომპაქტური შასი • 600 კგ ბუქსირება", img: "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=800&q=80" },
+                { name: "Can-Am Outlander MAX XT 850", price: 41500, discount: 10, specs: "78 ცხ.ძ. • 2-ადგილიანი • 3,500 lb ჯალამბარი", img: "https://images.unsplash.com/photo-1580310614729-ccd69652491d?auto=format&fit=crop&w=800&q=80" },
+                { name: "Polaris Sportsman 570 Trail", price: 28900, discount: 12, specs: "44 ცხ.ძ. • On-Demand AWD • LED ფარები", img: "https://images.unsplash.com/photo-1558980664-10e7170b5df9?auto=format&fit=crop&w=800&q=80" },
+                { name: "Honda TRX250X Sport", price: 17500, discount: 0, specs: "229cc • SportClutch ნახევრად ავტომატიკა", img: "https://images.unsplash.com/photo-1558980664-2506fca6bfc2?auto=format&fit=crop&w=800&q=80" },
+                { name: "Yamaha YFZ450R SE", price: 32900, discount: 8, specs: "449cc ტიტანის სარქველები • სარბოლო შასი", img: "https://images.unsplash.com/photo-1558980664-3a031cf67ea8?auto=format&fit=crop&w=800&q=80" },
+                { name: "CFMOTO CFORCE 450L EPS", price: 18200, discount: 15, specs: "400cc • 31 ცხ.ძ. • 2-ადგილიანი • 4WD", img: "https://images.unsplash.com/photo-1558981033-f5e2ddd9c57e?auto=format&fit=crop&w=800&q=80" },
+                { name: "Kawasaki KFX90 (საბავშვო/მოზარდის)", price: 9800, discount: 0, specs: "89cc 4-ტაქტიანი • სიჩქარის შემზღუდველით", img: "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=801&q=80" }
+            ],
+            motos: [
+                { name: "Yamaha YZF-R1M", price: 78500, discount: 10, specs: "998cc CP4 • 200 ცხ.ძ. • Öhlins ელექტრონული დაკიდება", img: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=802&q=80" },
+                { name: "Ducati Panigale V4 S", price: 92000, discount: 0, specs: "1,103cc Desmosedici Stradale • 215.5 ცხ.ძ.", img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=802&q=80" },
+                { name: "BMW S 1000 RR M Package", price: 74500, discount: 12, specs: "999cc ShiftCam • 210 ცხ.ძ. • კარბონის დისკები", img: "https://images.unsplash.com/photo-1635073908681-b4dfbd6015e8?auto=format&fit=crop&w=800&q=80" },
+                { name: "Kawasaki Ninja ZX-10R KRT", price: 56000, discount: 15, specs: "998cc • 203 ცხ.ძ. • Brembo M50 მუხრუჭები", img: "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=802&q=80" },
+                { name: "Honda CBR1000RR-R Fireblade SP", price: 82000, discount: 0, specs: "1000cc • 217 ცხ.ძ. • Akrapovič ტიტანის გამოსაბოლქვი", img: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=802&q=80" },
+                { name: "BMW R 1300 GS Adventure", price: 76000, discount: 8, specs: "1300cc Boxer • 145 ცხ.ძ. • ადაპტური კრუიზ-კონტროლი", img: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=802&q=80" },
+                { name: "Yamaha MT-09 SP", price: 36500, discount: 14, specs: "890cc CP3 • 119 ცხ.ძ. • KYB & Öhlins დაკიდება", img: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=802&q=80" },
+                { name: "KTM 1390 Super Duke R Evo", price: 64500, discount: 0, specs: "1350cc LC8 V-Twin • 190 ცხ.ძ. • WP APEX SAT", img: "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=802&q=80" },
+                { name: "Suzuki Hayabusa (Gen 3)", price: 58900, discount: 10, specs: "1,340cc • 190 ცხ.ძ. • 299 კმ/სთ • Launch Control", img: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=802&q=80" },
+                { name: "Aprilia RSV4 Factory 1100", price: 75000, discount: 0, specs: "1,099cc V4 • 217 ცხ.ძ. • ინტეგრირებული ვინგლეტები", img: "https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?auto=format&fit=crop&w=802&q=80" },
+                { name: "Triumph Street Triple 765 RS", price: 39800, discount: 12, specs: "765cc 3-ცილინდრიანი • 130 ცხ.ძ. • Moto2 ძრავი", img: "https://images.unsplash.com/photo-1558981852-426c6c22a060?auto=format&fit=crop&w=802&q=80" },
+                { name: "Harley-Davidson Fat Boy 114", price: 69000, discount: 0, specs: "1,868cc Milwaukee-Eight 114 • Lakester დისკები", img: "https://images.unsplash.com/photo-1558981033-0f0309284409?auto=format&fit=crop&w=802&q=80" },
+                { name: "Honda Africa Twin CRF1100L", price: 47500, discount: 11, specs: "1,084cc • 102 ცხ.ძ. • Apple CarPlay TFT ეკრანი", img: "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=802&q=80" },
+                { name: "Ducati Monster SP", price: 45900, discount: 15, specs: "937cc Testastretta • 111 ცხ.ძ. • Termignoni", img: "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=802&q=80" },
+                { name: "Kawasaki Z900 SE", price: 33900, discount: 0, specs: "948cc Inline-4 • 125 ცხ.ძ. • Öhlins S46", img: "https://images.unsplash.com/photo-1580310614729-ccd69652491d?auto=format&fit=crop&w=802&q=80" },
+                { name: "Yamaha Ténéré 700 World Raid", price: 38200, discount: 9, specs: "689cc CP2 • 23-ლიტრიანი ორმაგი ავზი", img: "https://images.unsplash.com/photo-1558980664-10e7170b5df9?auto=format&fit=crop&w=802&q=80" },
+                { name: "KTM 450 EXC-F Six Days (ენდურო)", price: 35500, discount: 0, specs: "449cc • 106 კგ წონა • WP XACT დაკიდება", img: "https://images.unsplash.com/photo-1558980664-2506fca6bfc2?auto=format&fit=crop&w=802&q=80" },
+                { name: "Royal Enfield Continental GT 650", price: 21500, discount: 16, specs: "648cc Parallel-Twin • კლასიკური Cafe Racer", img: "https://images.unsplash.com/photo-1558980664-3a031cf67ea8?auto=format&fit=crop&w=802&q=80" },
+                { name: "Honda Rebel 500 ABS", price: 20900, discount: 0, specs: "471cc • დაბალი სავარძელი • Bobber სტილი", img: "https://images.unsplash.com/photo-1558981033-f5e2ddd9c57e?auto=format&fit=crop&w=802&q=80" },
+                { name: "Yamaha YZF-R7", price: 29800, discount: 10, specs: "689cc CP2 • Slipper Clutch • სპორტული ერგონომიკა", img: "https://images.unsplash.com/photo-1547549082-6bc09f2049ae?auto=format&fit=crop&w=800&q=80" }
+            ],
+            clothes: [
+                { name: "Alpinestars GP Plus R v3 ტყავის ქურთუკი", price: 1450, discount: 15, specs: "1.3მმ ნატურალური ტყავი • Nucleon Flex დამცავები", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" },
+                { name: "Dainese Racing 4 მოტო ქურთუკი", price: 1590, discount: 0, specs: "Tutu ტყავი • ალუმინის მხრის სლაიდერები", img: "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=80" },
+                { name: "The North Face 1996 Retro Nuptse", price: 980, discount: 20, specs: "700-fill ბატის ბუმბული • წყალგაუმტარი ნეილონი", img: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80" },
+                { name: "Nike Tech Fleece Windrunner ჰუდი", price: 390, discount: 12, specs: "ორმხრივი თერმო ქსოვილი • ელვაშესაკრავიანი ჯიბე", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" },
+                { name: "Levi's 501 Original Fit ჯინსი", price: 295, discount: 0, specs: "100% ბამბის დენიმი • კლასიკური სწორი თარგი", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80" },
+                { name: "Carhartt WIP Detroit ქურთუკი", price: 640, discount: 15, specs: "12oz Dearborn Canvas • ორგანული ბამბა", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" },
+                { name: "Arc'teryx Beta LT Gore-Tex ქურთუკი", price: 1350, discount: 0, specs: "3L GORE-TEX • ქარისა და წვიმის სრული დაცვა", img: "https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=800&q=80" },
+                { name: "Ralph Lauren Classic Fit Polo მაისური", price: 280, discount: 18, specs: "100% Cotton Mesh • ნაქარგი ლოგო", img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=800&q=80" },
+                { name: "Adidas Originals Firebird სპორტული მოსაცმელი", price: 260, discount: 10, specs: "Tricot ქსოვილი • კლასიკური 3 ზოლი", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" },
+                { name: "Alpha Industries MA-1 Bomber ქურთუკი", price: 590, discount: 0, specs: "საავიაციო ნეილონი • ორმხრივი ნარინჯისფერი სარჩული", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=801&q=80" },
+                { name: "Patagonia Better Sweater ჟაკეტი", price: 430, discount: 14, specs: "100% გადამუშავებული ფლისი • თბილი და მსუბუქი", img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" },
+                { name: "REV'IT! Eclipse 2 საზაფხულო მოტო ქურთუკი", price: 540, discount: 22, specs: "ვენტილირებადი Mesh • SEESMART CE-Level 1 დაცვა", img: "https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=800&q=80" },
+                { name: "Tommy Hilfiger Essential ბამბის სვიტერი", price: 310, discount: 0, specs: "Pima ბამბა • V-ფორმის საყელო • Navy Blue", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80" },
+                { name: "Stone Island Compass Badge სვიტშოტი", price: 890, discount: 10, specs: "Garment Dyed ფლისი • მოსახსნელი ემბლემა", img: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=800&q=80" },
+                { name: "Columbia Pike Lake ზამთრის ქურთუკი", price: 520, discount: 25, specs: "Omni-Heat თერმო ამრეკლი სარჩული • Thermarator", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80" },
+                { name: "Hugo Boss Slim Fit პერანგი", price: 340, discount: 0, specs: "Easy-Iron ავსტრიული ბამბა • თეთრი", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" },
+                { name: "Nike ACG Smith Summit კარგო შარვალი", price: 470, discount: 15, specs: "ტრანსფორმირებადი შორტად • წყალამრიდი ქსოვილი", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" },
+                { name: "Alpinestars Copper კევლარის მოტო ჯინსი", price: 560, discount: 12, specs: "Aramid ბოჭკოვანი გამაგრება • მუხლის დამცავები", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" },
+                { name: "Lacoste L.12.12 კლასიკური პოლო", price: 290, discount: 0, specs: "Petit Piqué ბამბა • სადაფის ღილები", img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80" },
+                { name: "Under Armour Storm Armour ფლისის ჰუდი", price: 240, discount: 20, specs: "UA Storm წყალგაუმტარი ტექნოლოგია • სწრაფად შრობადი", img: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80" }
+            ]
+        };
+
+        const categoryNames = {
+            cars: "მანქანები",
+            phones: "ტელეფონები",
+            quads: "კვადროციკლები",
+            motos: "მოტოციკლეტები",
+            clothes: "ტანსაცმელი"
+        };
+
+        // Flatten all 100 items with unique IDs
+        let allProducts = [];
+        let idCounter = 1;
+        Object.keys(catalogData).forEach(cat => {
+            catalogData[cat].forEach(item => {
+                const finalPrice = item.discount > 0 ? Math.round(item.price * (1 - item.discount / 100)) : item.price;
+                allProducts.push({
+                    id: idCounter++,
+                    category: cat,
+                    categoryLabel: categoryNames[cat],
+                    name: item.name,
+                    originalPrice: item.price,
+                    finalPrice: finalPrice,
+                    discount: item.discount,
+                    specs: item.specs,
+                    img: item.img
+                });
+            });
+        });
+
+        let currentCategory = 'all';
+        let onlyDiscounts = false;
+        let cart = [];
+
+        function formatPrice(num) {
+            return num.toLocaleString('ka-GE') + ' ₾';
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-slate-900 text-white shadow-sm";
+                } else {
+                    btn.className = "cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+                }
+            });
+            applyFilters();
+        }
+
+        function toggleDiscountFilter() {
+            onlyDiscounts = !onlyDiscounts;
+            const btn = document.getElementById('discountToggleBtn');
+            if (onlyDiscounts) {
+                btn.className = "flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold border border-orange-500 bg-orange-500/20 text-orange-400 transition";
+            } else {
+                btn.className = "flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition";
+            }
+            applyFilters();
+        }
+
+        function syncSearch(val) {
+            document.getElementById('searchInput').value = val;
+            applyFilters();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            onlyDiscounts = false;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            document.getElementById('discountToggleBtn').className = "flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition";
+            setCategory('all');
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const sortVal = document.getElementById('sortSelect').value;
+
+            let filtered = allProducts.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchDisc = !onlyDiscounts || p.discount > 0;
+                const matchQuery = !query || p.name.toLowerCase().includes(query) || p.specs.toLowerCase().includes(query) || p.categoryLabel.toLowerCase().includes(query);
+                return matchCat && matchDisc && matchQuery;
+            });
+
+            if (sortVal === 'price-asc') filtered.sort((a, b) => a.finalPrice - b.finalPrice);
+            if (sortVal === 'price-desc') filtered.sort((a, b) => b.finalPrice - a.finalPrice);
+            if (sortVal === 'discount') filtered.sort((a, b) => b.discount - a.discount);
+
+            renderProducts(filtered);
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('productGrid');
+            document.getElementById('resultsCount').textContent = `ნაჩვენებია ${products.length} ნივთი`;
+
+            if (products.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-16 text-slate-500">პროდუქტი ვერ მოიძებნა. სცადეთ სხვა საძიებო სიტყვა.</div>`;
+                return;
+            }
+
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative h-52 bg-slate-100 overflow-hidden cursor-pointer" onclick="openModal(${p.id})">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy"
+                            onerror="this.src='https://placehold.co/600x400/1e293b/f8fafc?text=Moto+Drive'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg">
+                            ${p.categoryLabel}
+                        </span>
+                        ${p.discount > 0 ? `
+                            <span class="absolute top-3 right-3 bg-rose-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shadow-md">
+                                -${p.discount}%
+                            </span>
+                        ` : ''}
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 onclick="openModal(${p.id})" class="font-bold text-slate-900 text-base mb-1.5 line-clamp-2 cursor-pointer hover:text-orange-600 transition">
+                            ${p.name}
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4 line-clamp-2 flex-1">${p.specs}</p>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+                            <div>
+                                ${p.discount > 0 ? `<div class="text-xs text-slate-400 line-through">${formatPrice(p.originalPrice)}</div>` : '<div class="h-4"></div>'}
+                                <div class="text-lg font-extrabold text-slate-900">${formatPrice(p.finalPrice)}</div>
+                            </div>
+                            <button onclick="addToCart(${p.id})" class="bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                                + კალათაში
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(id) {
+            const p = allProducts.find(x => x.id === id);
+            if (!p) return;
+            const modal = document.getElementById('productModal');
+            document.getElementById('modalContent').innerHTML = `
+                <div class="relative h-72 bg-slate-100">
+                    <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                    <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900">✕</button>
+                    ${p.discount > 0 ? `<span class="absolute bottom-4 left-4 bg-rose-600 text-white text-sm font-extrabold px-3 py-1 rounded-xl">ფასდაკლება -${p.discount}%</span>` : ''}
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-bold text-orange-600 uppercase tracking-wider mb-1">${p.categoryLabel}</div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">${p.name}</h2>
+                    <p class="text-slate-600 text-sm mb-6">${p.specs}</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                        <div>
+                            ${p.discount > 0 ? `<div class="text-sm text-slate-400 line-through">${formatPrice(p.originalPrice)}</div>` : ''}
+                            <div class="text-2xl font-extrabold text-slate-900">${formatPrice(p.finalPrice)}</div>
+                        </div>
+                        <button onclick="addToCart(${p.id}); closeModal();" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-orange-600/20">
+                            კალათაში დამატება
+                        </button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function addToCart(id) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                const product = allProducts.find(p => p.id === id);
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = totalQty;
+
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center text-slate-400 py-12 text-sm">კალათა ცარიელია</div>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                        <img src="${item.img}" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                            <div class="text-xs font-extrabold text-orange-600 mt-0.5">${formatPrice(item.finalPrice)}</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 text-xs font-bold">-</button>
+                                <span class="text-xs font-bold">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, i) => sum + i.finalPrice * i.qty, 0);
+            const originalTotal = cart.reduce((sum, i) => sum + i.originalPrice * i.qty, 0);
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+            document.getElementById('cartSavings').textContent = formatPrice(originalTotal - total);
+        }
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert('კალათა ცარიელია!');
+            alert('მადლობა! თქვენი შეკვეთა „მოტო დრაივზე“ წარმატებით გაფორმდა.');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Init
+        const discountedCount = allProducts.filter(p => p.discount > 0).length;
+        document.getElementById('discountedTotalBadge').textContent = discountedCount;
+        applyFilters();
+        updateCartUI();
+    </script>
+</body>
+</html>
